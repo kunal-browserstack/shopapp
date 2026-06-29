@@ -1,0 +1,81 @@
+package com.example.shopapp
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+import com.example.shopapp.navigation.BottomNavItem
+import com.example.shopapp.navigation.CartKey
+import com.example.shopapp.navigation.CheckoutKey
+import com.example.shopapp.navigation.ConfirmationKey
+import com.example.shopapp.navigation.HomeKey
+import com.example.shopapp.navigation.ProductDetailKey
+import com.example.shopapp.navigation.SearchKey
+import com.example.shopapp.navigation.TopLevelBackStack
+
+@Composable
+fun ShopApp() {
+    var isLoggedIn by rememberSaveable { mutableStateOf(false) }
+    if (!isLoggedIn) {
+        Text("Login placeholder") // replaced in a later task
+    } else {
+        MainScaffold()
+    }
+}
+
+@Composable
+private fun MainScaffold() {
+    val topLevelBackStack = remember { TopLevelBackStack<NavKey>(HomeKey) }
+    val topLevelKeys = BottomNavItem.entries.map { it.key }
+    val currentKey = topLevelBackStack.backStack.lastOrNull()
+    val showBottomBar = currentKey in topLevelKeys
+
+    Scaffold(
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar {
+                    BottomNavItem.entries.forEach { item ->
+                        NavigationBarItem(
+                            selected = topLevelBackStack.topLevelKey == item.key,
+                            onClick = { topLevelBackStack.addTopLevel(item.key) },
+                            icon = { Icon(item.icon, contentDescription = item.label) },
+                            label = { Text(item.label) },
+                        )
+                    }
+                }
+            }
+        },
+    ) { innerPadding ->
+        NavDisplay(
+            backStack = topLevelBackStack.backStack,
+            onBack = { topLevelBackStack.removeLast() },
+            modifier = Modifier.padding(innerPadding),
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
+            entryProvider = entryProvider {
+                entry<HomeKey> { Text("Home placeholder") }
+                entry<SearchKey> { Text("Search placeholder") }
+                entry<CartKey> { Text("Cart placeholder") }
+                entry<ProductDetailKey> { key -> Text("Detail placeholder ${key.productId}") }
+                entry<CheckoutKey> { Text("Checkout placeholder") }
+                entry<ConfirmationKey> { key -> Text("Confirmation placeholder ${key.orderNumber}") }
+            },
+        )
+    }
+}
