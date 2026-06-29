@@ -18,6 +18,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.example.shopapp.ui.home.HomeScreen
 import com.example.shopapp.ui.login.LoginScreen
 import com.example.shopapp.navigation.BottomNavItem
 import com.example.shopapp.navigation.CartKey
@@ -70,7 +71,9 @@ private fun MainScaffold() {
                 rememberViewModelStoreNavEntryDecorator(),
             ),
             entryProvider = entryProvider {
-                entry<HomeKey> { Text("Home placeholder") }
+                entry<HomeKey> {
+                    HomeScreen(onProductClick = { id -> topLevelBackStack.add(ProductDetailKey(id)) })
+                }
                 entry<SearchKey> { Text("Search placeholder") }
                 entry<CartKey> { Text("Cart placeholder") }
                 entry<ProductDetailKey> { key -> Text("Detail placeholder ${key.productId}") }
