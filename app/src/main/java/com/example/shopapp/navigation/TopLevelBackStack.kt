@@ -44,7 +44,7 @@ class TopLevelBackStack<T : Any>(startKey: T) {
             topLevelStacks.remove(topLevelKey)
             if (topLevelStacks.isEmpty()) return // already at the absolute root; nothing to pop
         } else {
-            stack.removeLast()
+            stack.removeAt(stack.lastIndex)
         }
         topLevelKey = topLevelStacks.keys.last()
         updateBackStack()
