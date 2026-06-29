@@ -38,8 +38,14 @@ class TopLevelBackStack<T : Any>(startKey: T) {
     }
 
     fun removeLast() {
-        val removedKey = topLevelStacks[topLevelKey]?.removeLastOrNull()
-        topLevelStacks.remove(removedKey)
+        val stack = topLevelStacks[topLevelKey] ?: return
+        if (stack.size <= 1) {
+            // At the root of the current tab — pop the whole tab.
+            topLevelStacks.remove(topLevelKey)
+            if (topLevelStacks.isEmpty()) return // already at the absolute root; nothing to pop
+        } else {
+            stack.removeLast()
+        }
         topLevelKey = topLevelStacks.keys.last()
         updateBackStack()
     }

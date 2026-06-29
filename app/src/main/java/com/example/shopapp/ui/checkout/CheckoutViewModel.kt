@@ -5,6 +5,7 @@ import com.example.shopapp.data.repo.CartRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlin.random.Random
 
 data class CheckoutUiState(
@@ -20,11 +21,11 @@ class CheckoutViewModel : ViewModel() {
     val uiState: StateFlow<CheckoutUiState> = _uiState.asStateFlow()
 
     fun onNameChange(value: String) {
-        _uiState.value = _uiState.value.copy(name = value, nameError = null)
+        _uiState.update { it.copy(name = value, nameError = null) }
     }
 
     fun onAddressChange(value: String) {
-        _uiState.value = _uiState.value.copy(address = value, addressError = null)
+        _uiState.update { it.copy(address = value, addressError = null) }
     }
 
     /** Validates fields. On success clears the cart, sets an order number, returns it (or null on failure). */
