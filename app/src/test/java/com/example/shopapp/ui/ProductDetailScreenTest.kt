@@ -59,7 +59,7 @@ class ProductDetailScreenTest {
             ProductDetailScreen(productId = product.id, viewModel = ProductDetailViewModel(product.id))
         }
         composeTestRule.onNodeWithText("1").assertIsDisplayed()
-        composeTestRule.onAllNodes(androidx.compose.ui.test.hasText("+")).onLast().performClick()
+        composeTestRule.onNodeWithText("+").performClick()
         composeTestRule.onNodeWithText("2").assertIsDisplayed()
     }
 
@@ -68,7 +68,7 @@ class ProductDetailScreenTest {
         composeTestRule.setContent {
             ProductDetailScreen(productId = product.id, viewModel = ProductDetailViewModel(product.id))
         }
-        composeTestRule.onAllNodes(androidx.compose.ui.test.hasText("-")).onLast().performClick()
+        composeTestRule.onNodeWithText("-").performClick()
         composeTestRule.onNodeWithText("1").assertIsDisplayed()
     }
 

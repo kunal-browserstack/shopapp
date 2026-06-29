@@ -1,8 +1,11 @@
 package com.example.shopapp.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.shopapp.data.repo.ProductRepository
 import com.example.shopapp.ui.home.HomeScreen
@@ -34,6 +37,7 @@ class HomeScreenTest {
             HomeScreen(onProductClick = {})
         }
         ProductRepository.products.forEach { product ->
+            composeTestRule.onNodeWithTag("productGrid").performScrollToNode(hasText(product.name))
             composeTestRule.onNodeWithText(product.name).assertIsDisplayed()
         }
     }
