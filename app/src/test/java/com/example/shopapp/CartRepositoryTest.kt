@@ -55,4 +55,24 @@ class CartRepositoryTest {
         assertEquals(3, CartRepository.items.value.totalCount())
         assertEquals(339.97, CartRepository.items.value.totalPrice(), 0.001)
     }
+
+    @Test
+    fun add_negativeQuantity_doesNothing() {
+        CartRepository.add(p1, -1)
+        assertEquals(0, CartRepository.items.value.size)
+    }
+
+    @Test
+    fun updateQuantity_nonExistentProduct_doesNothing() {
+        CartRepository.add(p1)
+        CartRepository.updateQuantity(999, 5)
+        assertEquals(1, CartRepository.items.value.size)
+    }
+
+    @Test
+    fun updateQuantity_negativeQuantity_removesItem() {
+        CartRepository.add(p1)
+        CartRepository.updateQuantity(p1.id, -3)
+        assertEquals(0, CartRepository.items.value.size)
+    }
 }

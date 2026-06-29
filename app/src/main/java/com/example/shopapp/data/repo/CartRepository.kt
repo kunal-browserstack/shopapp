@@ -25,17 +25,19 @@ object CartRepository {
     }
 
     fun updateQuantity(productId: Int, quantity: Int) {
+        val current = _items.value
         _items.value = if (quantity <= 0) {
-            _items.value.filterNot { it.product.id == productId }
+            current.filterNot { it.product.id == productId }
         } else {
-            _items.value.map {
+            current.map {
                 if (it.product.id == productId) it.copy(quantity = quantity) else it
             }
         }
     }
 
     fun remove(productId: Int) {
-        _items.value = _items.value.filterNot { it.product.id == productId }
+        val current = _items.value
+        _items.value = current.filterNot { it.product.id == productId }
     }
 
     fun clear() {
