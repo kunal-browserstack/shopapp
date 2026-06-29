@@ -18,6 +18,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.example.shopapp.ui.login.LoginScreen
 import com.example.shopapp.navigation.BottomNavItem
 import com.example.shopapp.navigation.CartKey
 import com.example.shopapp.navigation.CheckoutKey
@@ -31,7 +32,7 @@ import com.example.shopapp.navigation.TopLevelBackStack
 fun ShopApp() {
     var isLoggedIn by rememberSaveable { mutableStateOf(false) }
     if (!isLoggedIn) {
-        Text("Login placeholder") // replaced in a later task
+        LoginScreen(onLoginSuccess = { isLoggedIn = true })
     } else {
         MainScaffold()
     }
