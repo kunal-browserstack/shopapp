@@ -18,6 +18,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.example.shopapp.ui.detail.ProductDetailScreen
 import com.example.shopapp.ui.home.HomeScreen
 import com.example.shopapp.ui.login.LoginScreen
 import com.example.shopapp.navigation.BottomNavItem
@@ -76,7 +77,7 @@ private fun MainScaffold() {
                 }
                 entry<SearchKey> { Text("Search placeholder") }
                 entry<CartKey> { Text("Cart placeholder") }
-                entry<ProductDetailKey> { key -> Text("Detail placeholder ${key.productId}") }
+                entry<ProductDetailKey> { key -> ProductDetailScreen(productId = key.productId) }
                 entry<CheckoutKey> { Text("Checkout placeholder") }
                 entry<ConfirmationKey> { key -> Text("Confirmation placeholder ${key.orderNumber}") }
             },
