@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.shopapp.data.repo.CartRepository
 import org.junit.After
@@ -69,9 +70,10 @@ class ProductDetailScreenTest {
     // T022 — Back navigation returns to catalog
     @Test
     fun productDetail_backNavigation_returnsToCatalog() {
-        composeTestRule.activityRule.scenario.onActivity { activity ->
-            activity.onBackPressedDispatcher.onBackPressed()
-        }
+        // Dispatch a real system back event so NavDisplay's predictive-back handler
+        // intercepts it. Calling onBackPressedDispatcher.onBackPressed() directly does
+        // not trigger that handler and would finish the Activity instead.
+        Espresso.pressBack()
         composeTestRule.onNodeWithText("Aurora Headphones").assertIsDisplayed()
         composeTestRule.onNodeWithText("Pulse Earbuds").assertIsDisplayed()
     }
