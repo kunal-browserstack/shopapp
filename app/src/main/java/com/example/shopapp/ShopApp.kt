@@ -7,11 +7,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -23,7 +19,6 @@ import com.example.shopapp.ui.cart.CartScreen
 import com.example.shopapp.ui.checkout.CheckoutScreen
 import com.example.shopapp.ui.checkout.ConfirmationScreen
 import com.example.shopapp.ui.home.HomeScreen
-import com.example.shopapp.ui.login.LoginScreen
 import com.example.shopapp.ui.search.SearchScreen
 import com.example.shopapp.navigation.BottomNavItem
 import com.example.shopapp.navigation.CartKey
@@ -36,16 +31,6 @@ import com.example.shopapp.navigation.TopLevelBackStack
 
 @Composable
 fun ShopApp() {
-    var isLoggedIn by rememberSaveable { mutableStateOf(false) }
-    if (!isLoggedIn) {
-        LoginScreen(onLoginSuccess = { isLoggedIn = true })
-    } else {
-        MainScaffold()
-    }
-}
-
-@Composable
-private fun MainScaffold() {
     val topLevelBackStack = remember { TopLevelBackStack<NavKey>(HomeKey) }
     val topLevelKeys = BottomNavItem.entries.map { it.key }
     val currentKey = topLevelBackStack.backStack.lastOrNull()
