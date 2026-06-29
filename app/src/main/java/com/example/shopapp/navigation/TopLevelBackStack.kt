@@ -23,11 +23,12 @@ class TopLevelBackStack<T : Any>(startKey: T) {
     }
 
     fun addTopLevel(key: T) {
-        if (topLevelStacks[key] == null) {
-            topLevelStacks.put(key, mutableStateListOf(key))
-        } else {
-            topLevelStacks.apply { remove(key)?.let { put(key, it) } }
-        }
+        // Selecting a top-level destination returns to its root, so the catalog,
+        // search, and cart are always reachable at their root from primary
+        // navigation (PRD R1, R4, §5 "persistent tabs"). Any nested stack under
+        // the selected tab is discarded.
+        topLevelStacks.remove(key)
+        topLevelStacks.put(key, mutableStateListOf(key))
         topLevelKey = key
         updateBackStack()
     }

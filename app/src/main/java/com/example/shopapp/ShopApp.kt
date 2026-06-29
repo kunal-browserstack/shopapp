@@ -32,22 +32,19 @@ import com.example.shopapp.navigation.TopLevelBackStack
 @Composable
 fun ShopApp() {
     val topLevelBackStack = remember { TopLevelBackStack<NavKey>(HomeKey) }
-    val topLevelKeys = BottomNavItem.entries.map { it.key }
-    val currentKey = topLevelBackStack.backStack.lastOrNull()
-    val showBottomBar = currentKey in topLevelKeys
 
     Scaffold(
         bottomBar = {
-            if (showBottomBar) {
-                NavigationBar {
-                    BottomNavItem.entries.forEach { item ->
-                        NavigationBarItem(
-                            selected = topLevelBackStack.topLevelKey == item.key,
-                            onClick = { topLevelBackStack.addTopLevel(item.key) },
-                            icon = { Icon(item.icon, contentDescription = item.label) },
-                            label = { Text(item.label) },
-                        )
-                    }
+            // Primary navigation is persistent: catalog, search, and cart are
+            // reachable at any time, from any screen (PRD R4, §5 "persistent tabs").
+            NavigationBar {
+                BottomNavItem.entries.forEach { item ->
+                    NavigationBarItem(
+                        selected = topLevelBackStack.topLevelKey == item.key,
+                        onClick = { topLevelBackStack.addTopLevel(item.key) },
+                        icon = { Icon(item.icon, contentDescription = item.label) },
+                        label = { Text(item.label) },
+                    )
                 }
             }
         },
