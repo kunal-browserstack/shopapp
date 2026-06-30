@@ -1,0 +1,21 @@
+<journey name="R5 - Check out">
+   <description>
+      PRD R5: Checkout collects only name and shipping address (no forced account).
+      Inline, field-level validation with clear messages. Placing an order produces
+      an order confirmation.
+   </description>
+   <actions>
+      <action>Tap the "Home" tab in the bottom navigation</action>
+      <action>Tap the "Pulse Earbuds" product card</action>
+      <action>Tap the "Add to cart" button</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Tap the "Checkout" button</action>
+      <action>Verify the checkout screen shows a "Full name" field and a "Shipping address" field and no account creation or sign-in is required</action>
+      <action>Tap the "Place order" button without filling in any fields</action>
+      <action>Verify inline validation errors "Name is required" and "Address is required" are shown</action>
+      <action>Tap the "Full name" field and type "Jordan Lee"</action>
+      <action>Tap the "Shipping address" field and type "221B Baker Street, London"</action>
+      <action>Tap the "Place order" button</action>
+      <action>Verify an order confirmation screen is shown with the text "Order placed!"</action>
+   </actions>
+</journey>

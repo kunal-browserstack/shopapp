@@ -1,0 +1,17 @@
+<journey name="R2 - View product detail">
+   <description>
+      PRD R2: Detail shows image, name, price, and description. Shopper can choose a
+      quantity (minimum 1) before adding. "Add to cart" gives immediate confirmation.
+   </description>
+   <actions>
+      <action>Tap the "Aurora Headphones" product card on the home grid</action>
+      <action>Verify the detail screen shows the name "Aurora Headphones", the price "$129.99", a product image, and the description "Over-ear wireless headphones with active noise cancelling."</action>
+      <action>Verify a quantity of "1" is displayed with a "-" decrement button and a "+" increment button</action>
+      <action>Tap the "-" decrement button</action>
+      <action>Verify the quantity is still "1" because the minimum quantity is 1</action>
+      <action>Tap the "+" increment button</action>
+      <action>Verify the quantity is now "2"</action>
+      <action>Tap the "Add to cart" button</action>
+      <action>Verify an immediate confirmation appears with the text "Added to cart"</action>
+   </actions>
+</journey>

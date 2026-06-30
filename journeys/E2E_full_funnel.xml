@@ -1,0 +1,27 @@
+<journey name="E2E - Full purchase funnel (open to confirmation)">
+   <description>
+      PRD section 5 user journey and North Star: a shopper goes from opening the app to
+      a confirmed order. Open -> Search -> Product detail -> add to cart -> Cart ->
+      Checkout -> Confirmation -> Continue shopping. Exercises the whole funnel end to end.
+   </description>
+   <actions>
+      <action>Verify the app opened directly to the product grid with no login gate</action>
+      <action>Tap the "Search" tab in the bottom navigation</action>
+      <action>Tap the "Search products" text field and type "Headphones"</action>
+      <action>Verify the result "Aurora Headphones" is shown</action>
+      <action>Tap the "Aurora Headphones" search result</action>
+      <action>Verify the detail screen for "Aurora Headphones" is shown</action>
+      <action>Tap the "+" increment button so the quantity becomes "2"</action>
+      <action>Tap the "Add to cart" button</action>
+      <action>Verify the confirmation "Added to cart" appears</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Verify the cart shows "Aurora Headphones" with quantity "2" and "Total: $259.98"</action>
+      <action>Tap the "Checkout" button</action>
+      <action>Tap the "Full name" field and type "Jordan Lee"</action>
+      <action>Tap the "Shipping address" field and type "221B Baker Street, London"</action>
+      <action>Tap the "Place order" button</action>
+      <action>Verify the confirmation screen shows "Order placed!" and an order reference beginning with "ORD-"</action>
+      <action>Tap the "Continue shopping" button</action>
+      <action>Verify the app returned to the home product grid and the cart is now empty</action>
+   </actions>
+</journey>

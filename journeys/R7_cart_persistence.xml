@@ -1,0 +1,20 @@
+<journey name="R7 - Cart survives app restart (persistence)">
+   <description>
+      PRD R7 (P0 launch blocker): Cart contents must survive app backgrounding and
+      restart. This journey adds an item, force-stops the app, relaunches, and asserts
+      the item is still in the cart. NOTE: the current prototype stores the cart in an
+      in-memory singleton (CartRepository), so this journey is EXPECTED TO FAIL until
+      persistence is implemented. The PRD is the source of truth; a failure here
+      documents the known gap.
+   </description>
+   <actions>
+      <action>Tap the "Home" tab in the bottom navigation</action>
+      <action>Tap the "Lumen Monitor" product card</action>
+      <action>Tap the "Add to cart" button</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Verify the cart contains "Lumen Monitor"</action>
+      <action>Force-stop and relaunch the ShopApp application to simulate the shopper leaving and coming back</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Verify the cart still contains "Lumen Monitor" after the restart</action>
+   </actions>
+</journey>

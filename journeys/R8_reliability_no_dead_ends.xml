@@ -1,0 +1,19 @@
+<journey name="R8 - Reliable, no dead ends">
+   <description>
+      PRD R8: Every screen has working forward/back navigation; back never traps or
+      crashes. Checkout is unavailable (or clearly blocked) when the cart is empty.
+   </description>
+   <actions>
+      <action>Tap the "Home" tab in the bottom navigation</action>
+      <action>Tap the "Vertex Laptop Stand" product card</action>
+      <action>Verify the product detail screen for "Vertex Laptop Stand" is shown</action>
+      <action>Press the system back button</action>
+      <action>Verify the app returned to the home product grid without crashing</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Verify the cart is empty, showing "Your cart is empty", and that no "Checkout" button is available while the cart is empty</action>
+      <action>Tap the "Search" tab in the bottom navigation</action>
+      <action>Verify the search screen is shown and the bottom navigation with Home, Search, and Cart tabs is still present</action>
+      <action>Tap the "Home" tab in the bottom navigation</action>
+      <action>Verify the app is on the home product grid and has not crashed</action>
+   </actions>
+</journey>

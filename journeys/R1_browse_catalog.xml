@@ -1,0 +1,14 @@
+<journey name="R1 - Browse the catalog">
+   <description>
+      PRD R1: App opens directly to a browsable catalog (no login/splash gate).
+      Each product shows an image, name, and price. Tapping a product opens its detail.
+   </description>
+   <actions>
+      <action>Verify the app opened directly to a product grid with no login screen, splash gate, or sign-in prompt</action>
+      <action>Verify the product "Aurora Headphones" is visible with its price "$129.99"</action>
+      <action>Verify the product "Pulse Earbuds" is visible with its price "$79.99"</action>
+      <action>Verify each visible product card shows a product image, a name, and a price</action>
+      <action>Tap the "Aurora Headphones" product card</action>
+      <action>Verify the product detail screen opened showing the name "Aurora Headphones"</action>
+   </actions>
+</journey>

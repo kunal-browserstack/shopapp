@@ -1,0 +1,19 @@
+<journey name="R3 - Search the catalog">
+   <description>
+      PRD R3: Results filter as the shopper types. Matching covers product name AND
+      category. Clear empty state ("type to search") and a no-results state.
+   </description>
+   <actions>
+      <action>Tap the "Search" tab in the bottom navigation</action>
+      <action>Verify the empty state text "Type to search" is shown before any query is entered</action>
+      <action>Tap the "Search products" text field</action>
+      <action>Type "Glide" into the search field</action>
+      <action>Verify the result "Glide Mouse" is shown</action>
+      <action>Clear the search field</action>
+      <action>Type "Audio" into the search field</action>
+      <action>Verify that searching by category "Audio" returns "Aurora Headphones", "Pulse Earbuds", and "Nimbus Speaker"</action>
+      <action>Clear the search field</action>
+      <action>Type "xyznotfound" into the search field</action>
+      <action>Verify a no-results state is shown containing the text No results for "xyznotfound"</action>
+   </actions>
+</journey>

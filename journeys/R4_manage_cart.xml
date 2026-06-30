@@ -1,0 +1,22 @@
+<journey name="R4 - Manage the cart">
+   <description>
+      PRD R4: Cart lists each item with name, quantity, and controls to increase,
+      decrease, or remove. Reducing quantity to zero removes the item. A running total
+      is always visible. Clear empty-cart state. Cart reachable any time from nav.
+   </description>
+   <actions>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Verify the empty-cart state text "Your cart is empty" is shown</action>
+      <action>Tap the "Home" tab in the bottom navigation</action>
+      <action>Tap the "Glide Mouse" product card</action>
+      <action>Tap the "Add to cart" button</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Verify the cart lists "Glide Mouse" with quantity "1" and a running total "Total: $24.99"</action>
+      <action>Tap the "+" increment button on the "Glide Mouse" row</action>
+      <action>Verify the quantity is "2" and the total updates to "Total: $49.98"</action>
+      <action>Tap the "-" decrement button on the "Glide Mouse" row</action>
+      <action>Verify the quantity is "1" and the total is "Total: $24.99"</action>
+      <action>Tap the "-" decrement button on the "Glide Mouse" row to reduce the quantity to zero</action>
+      <action>Verify the item was removed and the cart shows the empty state "Your cart is empty"</action>
+   </actions>
+</journey>

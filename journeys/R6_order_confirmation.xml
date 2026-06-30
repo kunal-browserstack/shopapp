@@ -1,0 +1,22 @@
+<journey name="R6 - Order confirmation">
+   <description>
+      PRD R6: Confirmation displays a unique order reference. A clear path back to
+      continue shopping, with the cart emptied.
+   </description>
+   <actions>
+      <action>Tap the "Home" tab in the bottom navigation</action>
+      <action>Tap the "Spark Charger" product card</action>
+      <action>Tap the "Add to cart" button</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Tap the "Checkout" button</action>
+      <action>Tap the "Full name" field and type "Jordan Lee"</action>
+      <action>Tap the "Shipping address" field and type "221B Baker Street, London"</action>
+      <action>Tap the "Place order" button</action>
+      <action>Verify the confirmation screen displays a unique order reference beginning with "ORD-"</action>
+      <action>Verify a "Continue shopping" button is present</action>
+      <action>Tap the "Continue shopping" button</action>
+      <action>Verify the app returned to the home product grid</action>
+      <action>Tap the "Cart" tab in the bottom navigation</action>
+      <action>Verify the cart was emptied and shows "Your cart is empty"</action>
+   </actions>
+</journey>
